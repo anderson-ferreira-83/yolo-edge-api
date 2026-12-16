@@ -14,7 +14,7 @@ def _patched_torch_load(*args, **kwargs):
 
 torch.load = _patched_torch_load
 
-MODELS_DIR = Path(os.getenv("MODELS_DIR", "/app/modelos"))
+MODELS_DIR = Path(os.getenv("MODELS_DIR", "/app/models"))
 _cache: dict = {}
 
 def load_model(model_name: str) -> YOLO:
