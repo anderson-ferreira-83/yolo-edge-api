@@ -1,0 +1,24 @@
+# O Raspberry Pi NÃO constrói a imagem: ele baixa a que o CI publicou, sempre pelo digest.
+# O arquivo .env (criado por scripts/deploy.sh) define YOLO_IMAGE e MODEL_SHA256.
+services:
+  yolo-api:
+    image: "${YOLO_IMAGE:?rode scripts/deploy.sh, que cria o arquivo .env com YOLO_IMAGE}"
+    container_name: yolo-api
+    ports:
+      - "8000:8000"
+    privileged: true             # acesso aos nós de mídia da câmera
+    volumes:
+      - ./models:/app/models:ro  # pesos (vêm do DVC, fora da imagem)
+      - ./output:/app/output     # resultados gravados aqui
+      - ./tests/assets:/app/assets:ro   # foto do teste do modelo real
+      - /dev:/dev
+      - /run/udev:/run/udev:ro
+    environment:
+      - MODEL_NAME=${MODEL_NAME:-yolov8n.pt}
+      - MODEL_SHA256=${MODEL_SHA256:-}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3

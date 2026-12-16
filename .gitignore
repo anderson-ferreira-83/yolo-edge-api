@@ -1,0 +1,18 @@
+# Segredos e ambiente
+.env
+.venv/
+# Pesos do modelo: guardados no DVC, nunca no Git
+models/*.pt
+models/*.onnx
+# Saídas e caches
+output/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+# Histórico de implantação (registro local do Pi)
+deploy/historico.jsonl
+deploy/.lock
+# Foto e manifesto do aceite: ficam só no Raspberry Pi (privacidade), nunca no Git
+tests/assets/foto_teste.jpg
+tests/assets/MANIFESTO.json

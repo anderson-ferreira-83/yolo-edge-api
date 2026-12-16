@@ -1,0 +1,32 @@
+FROM python:3.11-slim-bookworm
+
+# Dependências do sistema + repositório oficial da Raspberry Pi Foundation (câmera)
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        libgl1 libglib2.0-0 libgomp1 curl gnupg ca-certificates && \
+    curl -fsSL https://archive.raspberrypi.com/debian/raspberrypi.gpg.key \
+        | gpg --dearmor -o /usr/share/keyrings/raspberrypi-archive-keyring.gpg && \
+    echo "deb [signed-by=/usr/share/keyrings/raspberrypi-archive-keyring.gpg] https://archive.raspberrypi.com/debian/ bookworm main" \
+        > /etc/apt/sources.list.d/raspi.list && \
+    apt-get update && \
+    apt-get install -y --no-install-recommends rpicam-apps-lite && \
+    rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+COPY app/requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY app/ .
+
+# Identidade da imagem: o CI informa a versão (arquivo VERSION) e o commit
+ARG APP_VERSION=dev
+ARG APP_COMMIT=desconhecido
+ARG APP_SOURCE=
+ENV APP_VERSION=${APP_VERSION} APP_COMMIT=${APP_COMMIT}
+LABEL org.opencontainers.image.version="${APP_VERSION}" \
+      org.opencontainers.image.revision="${APP_COMMIT}" \
+      org.opencontainers.image.source="${APP_SOURCE}"
+
+EXPOSE 8000
+
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]
