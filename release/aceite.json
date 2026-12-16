@@ -1,0 +1,15 @@
+{
+  "quando": "2026-12-16T15:31:59-03:00",
+  "acao": "aceite",
+  "tag": "sha-6fa705e",
+  "digest": "sha256:2afbc14911f466089da65c88f7441e278e02ed77740698b33dd11fd03cd2b51a",
+  "commit": "6fa705e7288747adb98ba13c13a6669d4e808e50",
+  "versao_ready": "1.0.0",
+  "modelo": "yolov8n.pt",
+  "model_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+  "dvc_commit": "fd9eb9c924d839bf2b94808b7aeced1a4b35f9a9",
+  "dvc_md5": "95a2449609c73cd69a072b09daaff0cc",
+  "holdout_sha256": "d925003e803e6402af476bf0291136da49a9e216e35a6794736210ad0ba0e6bf",
+  "resultado": "ok",
+  "motivo": "teste do modelo real aprovado"
+}
