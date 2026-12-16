@@ -1,0 +1,9 @@
+{
+  "arquivo": "foto_teste.jpg",
+  "sha256": "GERADO POR scripts/foto_teste.py (64 caracteres hexadecimais)",
+  "autor": "SEU NOME (git config user.name)",
+  "licenca": "Foto feita pelo próprio aluno, só para o aceite da Aula 3. Fica no Raspberry Pi; não publicar.",
+  "origem": "câmera do Raspberry Pi NOME_DO_PI, DATA E HORA",
+  "esperado": {"classe": "bottle", "minimo": 1, "confianca_minima": 0.3},
+  "observacao": "O SHA-256 identifica os bytes desta foto; não prova autoria nem autorização de uso."
+}

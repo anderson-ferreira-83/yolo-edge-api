@@ -1,0 +1,24 @@
+Foto do aceite (teste do modelo real)
+=====================================
+O aceite (scripts/aceitar.sh) confirma que o modelo real, dentro da imagem, detecta um objeto conhecido.
+A foto é sua: tire-a com a câmera do Raspberry Pi, na Parte 5 da apostila.
+
+  scripts/foto_teste.py --classe bottle
+
+Antes de fotografar: câmera de pé, o objeto inteiro com margem (metade a três quartos da altura),
+fundo liso, sem estampa nem superfície espelhada, e ninguém na imagem, nem nos cantos. No ensaio do kit,
+uma garrafa inteira passou; xícara estampada, livro de capa lisa e celular de tela apagada falharam.
+Por privacidade, a classe person não é aceita.
+
+O script fotografa, calcula o SHA-256 da foto, grava aqui os dois arquivos e mostra uma PRÉVIA do que
+o modelo viu ([OK], [ATENÇÃO] ou [REFAÇA]). A prévia só informa; o aceite oficial é o scripts/aceitar.sh.
+
+  foto_teste.jpg     a foto (um objeto que o modelo conhece; sem pessoas)
+  MANIFESTO.json     descreve a foto e guarda o SHA-256; veja MANIFESTO.exemplo.json
+
+O SHA-256 é a "impressão digital" dos bytes, a mesma ideia do SHA-256 do modelo e do digest da imagem:
+se um byte da foto mudar, o teste recusa. Ele não prova quem fez a foto nem a autorização de uso.
+
+Os dois arquivos ficam só no Raspberry Pi: o .gitignore os exclui do Git (o repositório é público).
+No fim da aula, apague-os: rm tests/assets/foto_teste.jpg tests/assets/MANIFESTO.json
+Sem câmera: o professor entrega uma foto de objeto; coloque-a aqui e use --sem-captura.

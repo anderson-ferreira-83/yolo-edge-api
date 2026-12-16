@@ -1,0 +1,6 @@
+# Lint didático: acha importações inválidas, nomes inexistentes e erros importantes.
+# Não é uma revisão de estilo. Use: ruff check --no-fix
+target-version = "py311"
+
+[lint]
+select = ["E4", "E7", "E9", "F"]

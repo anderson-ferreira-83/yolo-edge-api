@@ -1,0 +1,9 @@
+# Ferramentas de teste do Raspberry Pi (Python 3.13). Sem PyTorch e sem Ultralytics.
+# Versões validadas no Pi em 12/12/2026. Atualize de propósito, testando de novo.
+fastapi==0.111.0
+httpx==0.27.0
+numpy==2.5.5
+pillow==13.0.0
+opencv-python-headless==5.1.0.95
+pytest==9.2.0
+ruff==0.17.7
