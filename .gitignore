@@ -17,6 +17,8 @@ deploy/.lock
 tests/assets/foto_teste.jpg
 tests/assets/MANIFESTO.json
 dataset/*.local.yaml
+preprocessing/outputs/
+runs/
 # Fotos da captura: vão para o Roboflow, não para o Git
 dataset/raw/
 dataset/annotated/

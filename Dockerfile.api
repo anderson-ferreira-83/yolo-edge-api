@@ -17,6 +17,7 @@ COPY app/requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY app/ .
+COPY preprocessing/ ./preprocessing/
 
 # Identidade da imagem: o CI informa a versão (arquivo VERSION) e o commit
 ARG APP_VERSION=dev

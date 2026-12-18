@@ -1,0 +1,6 @@
+outs:
+- md5: 173d826e31b27eee2987e6248b1cad0c.dir
+  size: 1460960
+  nfiles: 29
+  hash: md5
+  path: epi-v1-dark

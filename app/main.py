@@ -12,6 +12,7 @@ from fastapi.responses import HTMLResponse, JSONResponse, StreamingResponse
 from starlette.background import BackgroundTask
 import tempfile
 from PIL import Image
+from preprocessing.preprocessor import CONFIG_DEFAULT, Preprocessor
 import numpy as np
 import httpx
 import cv2
@@ -42,6 +43,8 @@ def log_event(event: str, level: str = "INFO", **campos):
     print(json.dumps(registro, ensure_ascii=False), flush=True)
 
 _camera_lock = threading.Lock()  # a câmera atende um uso por vez
+
+_preprocessor = Preprocessor(CONFIG_DEFAULT)   # instância global
 
 def _decode_image(image_base64: str) -> np.ndarray:
     raw = base64.b64decode(image_base64)
@@ -107,10 +110,12 @@ def _capture_frame_from_camera(device_id: int = 0) -> np.ndarray:
     finally:
         _camera_lock.release()
 
-def _detectar(model, img_rgb: np.ndarray, confidence: float):
-    """O modelo (Ultralytics) espera a imagem em BGR; o resto da API trabalha em RGB."""
+def _detectar(model, img_rgb: np.ndarray, confidence: float,
+              imgsz: int = 640):
+    """O Ultralytics espera BGR; o resto da API usa RGB."""
     img_bgr = np.ascontiguousarray(img_rgb[:, :, ::-1])
-    return model(img_bgr, conf=confidence, verbose=False)
+    return model(img_bgr, conf=confidence, imgsz=imgsz,
+                 verbose=False)
 
 def _anotada_rgb(result) -> np.ndarray:
     """plot() devolve a foto em BGR; volta para RGB antes de salvar."""
@@ -118,21 +123,36 @@ def _anotada_rgb(result) -> np.ndarray:
 
 def _run_inference(image_np: np.ndarray, model_name: str, confidence: float) -> PredictResponse:
     model = load_model(model_name)
+
+    # Pré-processamento explícito
+    # image_np chega em RGB (já convertido em _decode_image) --
+    # o Preprocessor espera BGR, então converte temporariamente
+    frame_bgr   = image_np[:, :, ::-1]
+    preproc_res = _preprocessor.process(frame_bgr)
+    frame_ready = preproc_res.frame  # RGB, letterboxed
+
     t0 = time.perf_counter()
-    results = _detectar(model, image_np, confidence)
+    # _detectar converte para BGR, que é o que o modelo espera
+    results = _detectar(model, frame_ready, confidence,
+                        imgsz=_preprocessor.cfg.infer_size)
     elapsed_ms = (time.perf_counter() - t0) * 1000
 
     detections = []
     for r in results:
         for box in r.boxes:
-            coords = box.xyxy[0].tolist()
+            # Ajusta as coordenadas do espaço letterboxed de volta ao
+            # espaço da imagem original -- sem isso, os bboxes retornados
+            # pela API ficam deslocados sempre que houver padding
+            bbox_lb = np.array(box.xyxy[0].tolist())
+            bbox_lb = bbox_lb.reshape(1, 4)
+            bbox_orig = _preprocessor.adjust_boxes(bbox_lb, preproc_res)[0]
             cls_id = int(box.cls[0].item())
             conf_val = float(box.conf[0].item())
 
             detections.append(Detection(
                 label=model.names[cls_id],
                 confidence=round(conf_val, 4),
-                bbox=[round(float(c), 2) for c in coords],
+                bbox=[round(float(c), 2) for c in bbox_orig],
             ))
 
     h, w = image_np.shape[:2]
