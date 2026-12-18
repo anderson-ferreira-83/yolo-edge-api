@@ -126,6 +126,22 @@ def confere_export(pasta):
     return classes, total
 
 
+def minusculas(pasta, classes):
+    """Passa para minúsculas os nomes do data.yaml (mesma ordem), se só a caixa difere."""
+    novos = [str(c).lower() for c in classes]    # só a caixa: espaços e grafia não mudam
+    if novos == classes or set(novos) != CLASSES:
+        return classes
+    arquivo = pasta / "data.yaml"
+    dados = yaml.safe_load(arquivo.read_text(encoding="utf-8"))
+    if isinstance(dados["names"], dict):
+        dados["names"] = dict(zip(dados["names"].keys(), novos))
+    else:
+        dados["names"] = novos
+    arquivo.write_text(yaml.safe_dump(dados, allow_unicode=True, sort_keys=False), encoding="utf-8")
+    print(f"[OK] Classes {classes} gravadas em minúsculas, na mesma ordem: {novos}")
+    return novos
+
+
 def exportar(args):
     destino = Path(args.destino)
     if destino.exists():
@@ -148,6 +164,7 @@ def exportar(args):
         with etapa("baixar o dataset"):
             versao.download(model_format="yolov8", location=str(nova))
         classes, total = confere_export(nova)
+        classes = minusculas(nova, classes)
         antigo = temporaria / "antigo"
         if destino.exists():
             destino.rename(antigo)
@@ -163,8 +180,8 @@ def exportar(args):
     print(f"Classes: {classes}")
     print("Imagens: " + " | ".join(f"{s} {n}" for s, n in total.items()))
     if set(classes) != CLASSES:
-        print(f"[AVISO] As classes esperadas são {sorted(CLASSES)}. "
-              "Corrija os nomes no Roboflow e gere outra versão.")
+        print(f"[AVISO] As classes esperadas são {sorted(CLASSES)}, e não só na caixa: "
+              "corrija os nomes no Roboflow e gere outra versão.")
     if not total["test"]:
         print("[AVISO] Sem imagens em test: a avaliação final vai precisar delas.")
 
