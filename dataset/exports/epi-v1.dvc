@@ -1,0 +1,6 @@
+outs:
+- md5: 83b620406f8d37c455e261c3f392a08c.dir
+  size: 25900452
+  nfiles: 704
+  hash: md5
+  path: epi-v1

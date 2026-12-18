@@ -13,6 +13,10 @@ __pycache__/
 # Histórico de implantação (registro local do Pi)
 deploy/historico.jsonl
 deploy/.lock
-# Foto e manifesto do aceite: ficam só no Raspberry Pi (privacidade), nunca no Git
+# Foto e manifesto do aceite (Aula 3): ficam só no Raspberry Pi, nunca no Git
 tests/assets/foto_teste.jpg
 tests/assets/MANIFESTO.json
+dataset/*.local.yaml
+# Fotos da captura: vão para o Roboflow, não para o Git
+dataset/raw/
+dataset/annotated/
