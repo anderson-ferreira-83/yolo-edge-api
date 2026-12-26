@@ -252,7 +252,7 @@ def predict_image(request: PredictRequest):
 def predict_from_camera(
     device_id: int = Query(0, description="Índice do dispositivo (/dev/videoX)"),
     confidence: float = Query(0.25, ge=0.0, le=1.0, description="Limiar de confiança"),
-    model_name: str = Query("yolov8n.pt", description="Modelo YOLO a ser utilizado")
+    model_name: str = Query(get_default_model_name(), description="Modelo YOLO a ser utilizado")
 ):
     """Dispara a captura de uma foto pela câmera, infere e retorna as detecções em JSON."""
     _metrics["total"] += 1
@@ -271,7 +271,7 @@ def predict_from_camera(
 def predict_from_camera_image(
     device_id: int = Query(0, description="Índice do dispositivo (/dev/videoX)"),
     confidence: float = Query(0.25, ge=0.0, le=1.0, description="Limiar de confiança"),
-    model_name: str = Query("yolov8n.pt", description="Modelo YOLO a ser utilizado")
+    model_name: str = Query(get_default_model_name(), description="Modelo YOLO a ser utilizado")
 ):
     """Dispara a câmera, infere e renderiza a foto real capturada com os bounding boxes na Swagger UI."""
     _metrics["total"] += 1
@@ -350,7 +350,7 @@ def _ler_quadros(saida, recente: dict, chegou: threading.Event):
 async def stream_camera(
     request: Request,
     confidence: float = Query(0.25, ge=0.0, le=1.0, description="Limiar de confiança"),
-    model_name: str = Query("yolov8n.pt", description="Modelo YOLO a ser utilizado"),
+    model_name: str = Query(get_default_model_name(), description="Modelo YOLO a ser utilizado"),
     framerate: int = Query(15, ge=1, le=30, description="FPS de captura solicitados ao sensor"),
 ):
     """Transmite vídeo contínuo da câmera com detecções YOLO sobrepostas em cada frame."""

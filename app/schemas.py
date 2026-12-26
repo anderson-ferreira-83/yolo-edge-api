@@ -1,5 +1,10 @@
-from pydantic import BaseModel, Field
+import os
 from typing import List, Optional
+
+from pydantic import BaseModel, Field
+
+# Sem model_name no pedido, vale o modelo implantado (o deploy.sh grava MODEL_NAME no .env)
+MODELO_ATIVO = os.getenv("MODEL_NAME", "yolov8n.pt")
 
 
 class PredictRequest(BaseModel):
@@ -13,7 +18,7 @@ class PredictRequest(BaseModel):
     )
     confidence: float = Field(0.25, ge=0.0, le=1.0,
         description="Limiar mínimo de confiança (0–1)")
-    model_name: str = Field("yolov8n.pt",
+    model_name: str = Field(MODELO_ATIVO,
         description="Nome do arquivo de pesos dentro de /app/models/")
 
 
@@ -34,7 +39,7 @@ class PredictResponse(BaseModel):
 class BatchPredictRequest(BaseModel):
     images_base64: List[str]
     confidence: float = 0.25
-    model_name: str = "yolov8n.pt"
+    model_name: str = MODELO_ATIVO
 
 
 class BatchPredictResponse(BaseModel):
