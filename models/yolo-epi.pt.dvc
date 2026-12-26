@@ -1,0 +1,5 @@
+outs:
+- md5: f395737004781b4cd9af6a4d53f83ba9
+  size: 6510378
+  hash: md5
+  path: yolo-epi.pt

@@ -37,10 +37,11 @@ services:
       - /dev:/dev                   # dispositivos de hardware do host
       - /run/udev:/run/udev:ro      # permite ao libcamera identificar o sensor via udev
     environment:
-      - MODEL_NAME=yolov8n.pt
+      - MODEL_NAME=${MODEL_NAME:-yolov8n.pt}   # o mesmo modelo da API
     command: >
       python3 stream/mjpeg_server.py
       --device 0
+      --model models/${MODEL_NAME:-yolov8n.pt}
       --infer-every 3
       --infer-size 320
       --port 5000
