@@ -17,4 +17,4 @@ cv2.imwrite(str(output / "e1_canais_trocados.jpg"),
 
 print("Imagens salvas em preprocessing/outputs/")
 print("No PowerShell do computador, troque usuario e NOME_DO_PI e rode:")
-print("scp usuario@NOME_DO_PI.local:~/aula3/yolo-edge-api/preprocessing/outputs/*.jpg .")
+print("scp usuario@NOME_DO_PI.local:~/pnaat_edge_ai/aula3/yolo-edge-api/preprocessing/outputs/*.jpg .")

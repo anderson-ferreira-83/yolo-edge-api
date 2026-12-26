@@ -54,7 +54,7 @@ def conecta():
         from roboflow import Roboflow
     except ImportError:
         raise Falha("O pacote roboflow não está neste ambiente. Ative o "
-                    "~/aula4/.venv e instale o cliente.") from None
+                    "~/pnaat_edge_ai/aula4/.venv e instale o cliente.") from None
     with etapa("entrar no Roboflow", "Confira a chave e a internet."):
         return Roboflow(api_key=chave).workspace()
 
